@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import ExpenseProvider from "./expenseProvider";
 import { ThemeProvider } from "@/components/themeProvider";
 import Header from "@/components/header";
 
 export const metadata: Metadata = {
-  title: "Todo App",
-  description: "Todo App created with Next.js",
+  title: { default: "Expense tracker", template: "%s | Expense tracker" },
+  description:
+    "Record daily spending by category and see its history. The data stays in your browser.",
 };
 
 export default function RootLayout({
@@ -16,18 +16,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={"md:flex md:items-center md:flex-col sm:flex-none"}>
-        <ThemeProvider 
+      <body>
+        <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
-          disableTransitionOnChange>
-            <ExpenseProvider>
-              <main className="md:border-2 sm:border-0 md:w-1/3 sm:w-full h-screen flex flex-col justify-between">
-                <Header/>
-                {children}
-              </main>
-            </ExpenseProvider>
+          disableTransitionOnChange
+        >
+          <div className="mx-auto flex min-h-dvh max-w-3xl flex-col px-4 sm:px-6">
+            <Header />
+            <main className="flex flex-1 flex-col pb-10">{children}</main>
+          </div>
         </ThemeProvider>
       </body>
     </html>

@@ -1,14 +1,8 @@
+import type { Metadata } from "next";
 import Changelog from "@/components/changelog";
-import Footer from "@/components/footer";
 
-export default function ChangeLog() {
-  
-  return (
-    <>
-      <div className='flex-1 overflow-y-auto'>
-        <Changelog/>
-      </div>
-      <Footer backButton={true}/>
-    </>
-  );
+export const metadata: Metadata = { title: "Changelog" };
+
+export default function ChangelogPage() {
+  return <Changelog />;
 }

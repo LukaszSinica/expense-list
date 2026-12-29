@@ -1,40 +1,22 @@
 "use client";
-import React from 'react';
-import { useTheme } from 'next-themes';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faMoon, faSun } from '@fortawesome/free-solid-svg-icons'
+
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
 
 export default function ThemeToggler() {
-    const { resolvedTheme, setTheme } = useTheme()
-    const [hasMounted, setHasMounted] = React.useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
 
-
-    const label = resolvedTheme === 'dark' ? 'Activate light mode' : 'Activate dark mode'
-
-    React.useEffect(() => {
-        setHasMounted(true);
-      }, []);
-
-    if (!hasMounted) {
-        return <FontAwesomeIcon icon={faMoon} className='w-5 h-5' />
-    }
-
-	const toggleTheme = () => {
-		const newTheme = resolvedTheme === 'light' ? 'dark' : 'light'
-		setTheme(newTheme)
-	}
-
-    return (
-        <button onClick={() => toggleTheme()} className="theme-toggler" aria-label={label} title={label}>
-            { 
-                resolvedTheme == 'light' ? (
-                    <FontAwesomeIcon icon={faMoon} className='w-5 h-5' />
-                ) : (
-                    <FontAwesomeIcon icon={faSun} className='w-5 h-5' />
-                )
-
-            }
-        </button>
-    );
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      aria-label="Switch between light and dark theme"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+    >
+      {/* CSS picks the icon, because the server does not know the theme. */}
+      <Moon className="dark:hidden" />
+      <Sun className="hidden dark:block" />
+    </Button>
+  );
 }
-
