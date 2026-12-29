@@ -31,5 +31,8 @@
     "postcss": "^8",
     "tailwindcss": "^4.1.18",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.18 <25"
   }
 }
