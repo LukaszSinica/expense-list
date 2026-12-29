@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { formatLongDate, getToday, isDateKey, shiftDate, type DateKey } from "@/lib/dates";
-import { groupByCategory, sumCents, type Expense } from "@/lib/expenses";
+import { expenseLabel, groupByCategory, sumCents, type Expense } from "@/lib/expenses";
 import { removeExpenses, restoreExpenses, useExpenses } from "@/lib/expenseStore";
 import { formatCents } from "@/lib/money";
 import AddExpenseDialog from "./addExpenseDialog";
@@ -122,7 +122,7 @@ function Day({ expenses, saved }: { expenses: Expense[]; saved: boolean }) {
             key={removed[0].id}
             message={
               removed.length === 1
-                ? `Deleted ${removed[0].category}, ${formatCents(removed[0].cents)}`
+                ? `Deleted ${expenseLabel(removed[0])}, ${formatCents(removed[0].cents)}`
                 : `Deleted ${removed.length} ${removed[0].category} expenses`
             }
             onUndo={() => {

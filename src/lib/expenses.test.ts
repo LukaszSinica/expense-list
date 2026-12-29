@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { isDateKey, shiftDate, toDateKey } from "./dates.ts";
 import {
+  expenseLabel,
   groupByCategory,
   migrateLegacyExpenses,
   readExpenses,
@@ -118,4 +119,12 @@ test("ignores malformed saved data", () => {
   const valid = expense("2026-12-29", "Food", 100);
   assert.deepEqual(readExpenses([valid, null, { ...valid, cents: null }]), [valid]);
   assert.deepEqual(readExpenses({}), []);
+});
+
+test("keeps descriptions and falls back to the category", () => {
+  const plain = expense("2026-12-29", "Groceries", 100);
+  const described = { ...plain, id: "2", description: "potatoes" };
+  assert.deepEqual(readExpenses([plain, described, { ...plain, description: 5 }]), [plain, described]);
+  assert.equal(expenseLabel(plain), "Groceries");
+  assert.equal(expenseLabel(described), "potatoes");
 });
