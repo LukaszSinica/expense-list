@@ -4,6 +4,8 @@ export interface Expense {
   id: string;
   date: DateKey;
   category: string;
+  /** What was bought, such as "potatoes". Left out when the user gave none. */
+  description?: string;
   /** Whole cents, so that sums stay exact. */
   cents: number;
 }
@@ -28,6 +30,11 @@ export interface MonthSummary {
 }
 
 const DEFAULT_CATEGORIES = ["Groceries", "Food", "Fuel", "Bills", "Transport"];
+
+/** The description, or the category when there is none. */
+export const expenseLabel = ({ description, category }: Expense) => description || category;
+
+export const cleanText = (input: string) => input.trim().replace(/\s+/g, " ");
 
 export const sumCents = (items: { cents: number }[]) =>
   items.reduce((sum, item) => sum + item.cents, 0);
@@ -93,7 +100,7 @@ export function suggestCategories(expenses: Expense[], limit = 5): string[] {
 
 /** Trims the name and reuses the spelling of an existing category ("food" becomes "Food"). */
 export function resolveCategory(input: string, expenses: Expense[]): string {
-  const name = input.trim().replace(/\s+/g, " ");
+  const name = cleanText(input);
   const key = name.toLowerCase();
   const match =
     expenses.find((expense) => expense.category.toLowerCase() === key)?.category ??
@@ -109,6 +116,7 @@ const isExpense = (value: unknown): value is Expense =>
   typeof value.id === "string" &&
   isDateKey(value.date) &&
   typeof value.category === "string" &&
+  (value.description === undefined || typeof value.description === "string") &&
   Number.isSafeInteger(value.cents);
 
 export const readExpenses = (data: unknown): Expense[] =>

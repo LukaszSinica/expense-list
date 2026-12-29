@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import type { DateKey } from "@/lib/dates";
-import { resolveCategory, suggestCategories, type Expense } from "@/lib/expenses";
+import { cleanText, resolveCategory, suggestCategories, type Expense } from "@/lib/expenses";
 import { addExpense } from "@/lib/expenseStore";
 import { parseAmount } from "@/lib/money";
 import { cn } from "@/lib/utils";
@@ -45,7 +45,8 @@ export default function AddExpenseDialog({
       return;
     }
 
-    addExpense({ date, category: name, cents });
+    const description = cleanText(String(data.get("description")));
+    addExpense({ date, category: name, cents, ...(description && { description }) });
     onAdded(date);
   }
 
@@ -119,6 +120,20 @@ export default function AddExpenseDialog({
               </button>
             ))}
           </div>
+        </div>
+
+        <div>
+          <label htmlFor="description" className="mb-1.5 block text-sm font-medium">
+            Description <span className="font-normal text-muted-foreground">(optional)</span>
+          </label>
+          <input
+            id="description"
+            name="description"
+            autoComplete="off"
+            maxLength={80}
+            placeholder="For example, potatoes"
+            className={inputClass}
+          />
         </div>
 
         <div>

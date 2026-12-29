@@ -7,6 +7,7 @@ export const changelogData = [
       "Browse day by day and open any day from the history",
       "Monthly totals in the history",
       "Suggested categories, and amounts with a comma or a dot",
+      "Optional description for each expense",
       "Undo after deleting, and a confirmation before deleting everything",
       "Fixed expenses being overwritten when one was added after a deletion",
       "Fixed the default date being yesterday shortly after midnight",
