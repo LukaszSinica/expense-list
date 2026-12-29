@@ -1,15 +1,24 @@
-import { changelogData } from '@/lib/changelogs'
-import React from 'react'
+import { changelogData } from "@/lib/changelogs";
+import { formatLongDate } from "@/lib/dates";
 
 export default function Changelog() {
-
-  const changelogs = changelogData.map((changelog, key) => 
-    <div key={key} className="shadow-gray shadow-md px-12 py-4 hover:bg-gray-200 dark:hover:bg-gray-700">
-        <div className='text-sm font-extralight'>{changelog.date}</div>
-        {changelog.change.map((description, key) => <li key={key} className="list-disc" >{description}</li>)}
-    </div>
-  ).reverse()
   return (
-    <main className="flex-grow shadow-gray shadow-md">{changelogs}</main>
-  )
+    <>
+      <h1 className="mb-4 text-2xl font-bold">Changelog</h1>
+      <ol className="flex flex-col gap-4">
+        {changelogData.map(({ date, changes }) => (
+          <li key={date} className="rounded-xl border bg-card p-5">
+            <h2 className="mb-2 font-semibold">
+              <time dateTime={date}>{formatLongDate(date)}</time>
+            </h2>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+              {changes.map((change) => (
+                <li key={change}>{change}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
 }

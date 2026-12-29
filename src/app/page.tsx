@@ -1,14 +1,11 @@
-import Footer from "@/components/footer";
-import ExpenseList from "@/components/expenselist/expenseList";
+import { Suspense } from "react";
+import DayView from "@/components/dayView";
+import LoadingCards from "@/components/loadingCards";
 
 export default function Home() {
-
   return (
-    <>
-      <div className="flex-1 overflow-y-auto">
-        <ExpenseList/>
-      </div>
-      <Footer/>
-    </>
+    <Suspense fallback={<LoadingCards />}>
+      <DayView />
+    </Suspense>
   );
 }
